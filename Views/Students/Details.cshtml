@@ -1,0 +1,136 @@
+@model StudentManagementSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Öğrenci Detayları";
+    var courseAverages = ViewBag.CourseAverages as List<StudentManagementSystem.Models.ViewModels.StudentCourseAverageViewModel>;
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-person-vcard text-primary me-2"></i>Öğrenci Detayları</h2>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                <i class="bi bi-pencil me-1"></i>Düzenle
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Listeye Dön
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Kişisel Bilgiler</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <td class="fw-bold text-muted" style="width: 40%;"><i class="bi bi-person me-2"></i>Ad Soyad:</td>
+                            <td class="fs-5">@Model.FullName</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted"><i class="bi bi-hash me-2"></i>Öğrenci No:</td>
+                            <td><span class="badge bg-secondary fs-6">@Model.Number</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted"><i class="bi bi-envelope me-2"></i>E-posta:</td>
+                            <td><a href="mailto:@Model.Email" class="text-decoration-none">@Model.Email</a></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted"><i class="bi bi-phone me-2"></i>GSM:</td>
+                            <td>@Model.GsmNumber</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-graph-up me-2"></i>Ders İstatistikleri</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded">
+                                <h3 class="text-primary mb-1">@(courseAverages?.Count ?? 0)</h3>
+                                <small class="text-muted">Toplam Ders</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded">
+                                <h3 class="text-success mb-1">@(courseAverages?.Count(c => c.IsCompleted) ?? 0)</h3>
+                                <small class="text-muted">Tamamlanan Ders</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0"><i class="bi bi-journal-text me-2"></i>Ders Ortalamaları</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ders Adı</th>
+                            <th class="text-center">Sınav Sayısı</th>
+                            <th class="text-center">Ortalama</th>
+                            <th class="text-center">Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (courseAverages != null && courseAverages.Any())
+                        {
+                            @foreach (var course in courseAverages)
+                            {
+                                <tr class="@(course.IsCompleted ? "table-success" : "")">
+                                    <td class="fw-semibold">@course.CourseName</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-info">@course.ExamCount</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge @(course.AverageScore >= 50 ? "bg-success" : "bg-danger") fs-6">
+                                            @course.AverageScore.ToString("F2")
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (course.IsCompleted)
+                                        {
+                                            <span class="badge bg-success">
+                                                <i class="bi bi-check-lg me-1"></i>Tamamlandı
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                <i class="bi bi-hourglass-split me-1"></i>Devam Ediyor
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center py-4">
+                                    <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
+                                    <p class="text-muted mb-0">Henüz sınav sonucu kaydı bulunmamaktadır.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

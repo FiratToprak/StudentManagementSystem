@@ -1,0 +1,40 @@
+# .NET
+bin/
+obj/
+.vs/
+*.db
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# Publish output
+publish/
+
+# User secrets and environment files
+secrets.json
+appsettings.Development.json
+appsettings.*.Local.json
+
+# Ignore appsettings with secrets by default — remove this line if you intentionally want to publish it
+appsettings.json
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+.nuget/
+
+# Rider
+*.sln.iml
+
+# OS files
+Thumbs.db
+.DS_Store

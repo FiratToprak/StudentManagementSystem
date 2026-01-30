@@ -1,0 +1,71 @@
+@model IEnumerable<StudentManagementSystem.Models.ExamResult>
+
+@{
+    ViewData["Title"] = "Sınav Sonuçları";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-clipboard-check-fill text-primary me-2"></i>Sınav Sonuçları</h2>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-lg me-1"></i>Yeni Sınav Sonucu Ekle
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th><i class="bi bi-person me-1"></i>Öğrenci</th>
+                            <th><i class="bi bi-hash me-1"></i>Öğrenci No</th>
+                            <th><i class="bi bi-book me-1"></i>Ders</th>
+                            <th class="text-center"><i class="bi bi-percent me-1"></i>Not</th>
+                            <th class="text-center"><i class="bi bi-calendar me-1"></i>Tarih</th>
+                            <th class="text-center">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@item.Student.FullName</td>
+                                    <td><span class="badge bg-secondary">@item.Student.Number</span></td>
+                                    <td>@item.Course.Name</td>
+                                    <td class="text-center">
+                                        <span class="badge @(item.Score >= 50 ? "bg-success" : "bg-danger") fs-6">
+                                            @item.Score
+                                        </span>
+                                    </td>
+                                    <td class="text-center">@item.ExamDate.ToString("dd.MM.yyyy")</td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning" title="Düzenle">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Sil">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-4">
+                                    <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
+                                    <p class="text-muted mb-0">Henüz sınav sonucu kaydı bulunmamaktadır.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

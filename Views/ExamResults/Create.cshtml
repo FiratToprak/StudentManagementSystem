@@ -1,0 +1,112 @@
+@model StudentManagementSystem.Models.ViewModels.ExamResultViewModel
+
+@{
+    ViewData["Title"] = "Yeni Sınav Sonucu Ekle";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="bi bi-clipboard-plus me-2"></i>Yeni Sınav Sonucu Ekle</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" id="examResultForm">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="StudentId" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <select asp-for="StudentId" class="form-select" asp-items="Model.Students">
+                                    <option value="">-- Öğrenci Seçiniz --</option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="StudentId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CourseId" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-book"></i></span>
+                                <select asp-for="CourseId" class="form-select" asp-items="Model.Courses">
+                                    <option value="">-- Ders Seçiniz --</option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="CourseId" class="text-danger"></span>
+                        </div>
+
+                        <div id="courseInfo" class="alert alert-info d-none">
+                            <i class="bi bi-info-circle me-2"></i><span id="courseInfoText"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Score" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-percent"></i></span>
+                                <input asp-for="Score" class="form-control" type="number" min="0" max="100" placeholder="0-100 arası not giriniz" />
+                            </div>
+                            <span asp-validation-for="Score" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ExamDate" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                                <input asp-for="ExamDate" class="form-control" type="date" />
+                            </div>
+                            <span asp-validation-for="ExamDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-1"></i>Listeye Dön
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-lg me-1"></i>Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function() {
+            function checkCourseInfo() {
+                var studentId = $('#StudentId').val();
+                var courseId = $('#CourseId').val();
+                
+                if (studentId && courseId) {
+                    $.ajax({
+                        url: '@Url.Action("GetStudentCourseInfo", "ExamResults")',
+                        data: { studentId: studentId, courseId: courseId },
+                        success: function(data) {
+                            $('#courseInfo').removeClass('d-none');
+                            var message = data.message;
+                            if (data.isCompleted) {
+                                $('#courseInfo').removeClass('alert-info alert-warning').addClass('alert-success');
+                                message += ' <strong>Ortalama: ' + data.average + '</strong>';
+                            } else {
+                                $('#courseInfo').removeClass('alert-info alert-success').addClass('alert-warning');
+                                if (data.examCount > 0) {
+                                    message += ' <strong>Mevcut Ortalama: ' + data.average + '</strong>';
+                                }
+                            }
+                            $('#courseInfoText').html(message);
+                        }
+                    });
+                } else {
+                    $('#courseInfo').addClass('d-none');
+                }
+            }
+            
+            $('#StudentId, #CourseId').change(checkCourseInfo);
+        });
+    </script>
+}

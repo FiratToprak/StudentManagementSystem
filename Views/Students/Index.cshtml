@@ -1,0 +1,109 @@
+@model IEnumerable<StudentManagementSystem.Models.ViewModels.StudentListViewModel>
+
+@{
+    ViewData["Title"] = "Öğrenci Listesi";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-people-fill text-primary me-2"></i>Öğrenci Listesi</h2>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-lg me-1"></i>Yeni Öğrenci Ekle
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form asp-action="Index" method="get" class="row g-3">
+                <div class="col-md-10">
+                    <div class="input-group">
+                        <span class="input-group-text bg-primary text-white">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" name="searchString" class="form-control" 
+                               placeholder="Öğrenci adı, numara, e-posta veya GSM numarası ile ara..." 
+                               value="@ViewData["SearchString"]" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search me-1"></i>Ara
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th><i class="bi bi-person me-1"></i>Ad Soyad</th>
+                            <th><i class="bi bi-hash me-1"></i>Öğrenci No</th>
+                            <th><i class="bi bi-envelope me-1"></i>E-posta</th>
+                            <th><i class="bi bi-phone me-1"></i>GSM</th>
+                            <th><i class="bi bi-check-circle me-1"></i>Tamamlanan Ders</th>
+                            <th><i class="bi bi-calculator me-1"></i>Genel Ortalama</th>
+                            <th class="text-center">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@Html.DisplayFor(modelItem => item.FullName)</td>
+                                    <td><span class="badge bg-secondary">@Html.DisplayFor(modelItem => item.Number)</span></td>
+                                    <td><a href="mailto:@item.Email" class="text-decoration-none">@Html.DisplayFor(modelItem => item.Email)</a></td>
+                                    <td>@Html.DisplayFor(modelItem => item.GsmNumber)</td>
+                                    <td>
+                                        <span class="badge @(item.CompletedCoursesCount > 0 ? "bg-success" : "bg-warning")">
+                                            @item.CompletedCoursesCount
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (item.OverallAverage > 0)
+                                        {
+                                            <span class="badge @(item.OverallAverage >= 50 ? "bg-success" : "bg-danger")">
+                                                @item.OverallAverage.ToString("F2")
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info" title="Detay">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning" title="Düzenle">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Sil">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-4">
+                                    <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
+                                    <p class="text-muted mb-0">Henüz öğrenci kaydı bulunmamaktadır.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

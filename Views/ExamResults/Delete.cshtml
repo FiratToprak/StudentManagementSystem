@@ -1,0 +1,62 @@
+@model StudentManagementSystem.Models.ExamResult
+
+@{
+    ViewData["Title"] = "Sınav Sonucu Sil";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Sınav Sonucu Silme Onayı</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-circle me-2"></i>
+                        Bu sınav sonucunu silmek istediğinize emin misiniz?
+                    </div>
+
+                    <table class="table table-borderless">
+                        <tr>
+                            <td class="fw-bold text-muted" style="width: 30%;">Öğrenci:</td>
+                            <td class="fs-5">@Model.Student.FullName</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted">Öğrenci No:</td>
+                            <td><span class="badge bg-secondary">@Model.Student.Number</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted">Ders:</td>
+                            <td>@Model.Course.Name</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted">Not:</td>
+                            <td>
+                                <span class="badge @(Model.Score >= 50 ? "bg-success" : "bg-danger") fs-5">
+                                    @Model.Score
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-muted">Sınav Tarihi:</td>
+                            <td>@Model.ExamDate.ToString("dd.MM.yyyy")</td>
+                        </tr>
+                    </table>
+
+                    <form asp-action="Delete" class="mt-4">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-x-lg me-1"></i>İptal
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash me-1"></i>Sil
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
